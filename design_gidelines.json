@@ -1,7 +1,7 @@
 {
   "app_name": "ExamPulse",
-  "personality": "5 Brutalist Mobile (Swiss-grid utilitarian minimalism, strict structural grids, 0 radius, 1px/1.5pt solid borders, monosec timers/metrics)",
-  "personality_one_liner": "High-contrast, Swiss-grid inspired utilitarian minimalism for zero-bloat academic sprint planning and past-paper weightage analysis.",
+  "personality": "Brutalist Mobile (Swiss-grid utilitarian minimalism, strict structural grids, 0 radius, 1px solid borders, monospace timers/metrics)",
+  "personality_one_liner": "High-contrast, Swiss-grid inspired utilitarian minimalism for zero-bloat exam sprint planning, with selectable seasonal backgrounds.",
   "color": {
     "surface": "#FAFAFA",
     "onSurface": "#09090B",
@@ -36,131 +36,64 @@
     "displayFontFamily": "SpaceGrotesk_700Bold",
     "textFontFamily": "Inter_400Regular",
     "monoFontFamily": "JetBrainsMono_400Regular",
-    "scale": {
-      "sm": 12,
-      "base": 14,
-      "lg": 16,
-      "xl": 20,
-      "2xl": 24
-    }
+    "scale": { "sm": 12, "base": 14, "lg": 16, "xl": 20, "2xl": 24 }
   },
   "spacing": {
     "rule": "Strict 8px grid alignment (8, 16, 24, 32, 48), 0 radius, sharp 1px borders, compact utilitarian density.",
-    "xs": 4,
-    "sm": 8,
-    "md": 12,
-    "lg": 16,
-    "xl": 24,
-    "2xl": 32,
-    "3xl": 48
+    "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32, "3xl": 48
   },
-  "radius_tokens": {
-    "sm": 0,
-    "md": 0,
-    "lg": 0,
-    "pill": 0
-  },
+  "radius_tokens": { "sm": 0, "md": 0, "lg": 0, "pill": 0 },
   "shadow_tier": "0",
-  "navigation": "bottom_tabs",
+  "navigation": "single_screen",
   "icon_set": "Ionicons",
   "glassmorphism": {
     "enabled": false,
-    "do's": [
-      "Use solid 1px borders #E4E4E7",
-      "Strict Swiss-grid alignment",
-      "Monospace for timers and yields"
-    ],
-    "dont's": [
-      "No blur or glassmorphism",
-      "No rounded cards or gradients",
-      "No decorative avatars or gamification badges"
-    ]
+    "do's": ["Use solid 1px borders #E4E4E7", "Strict Swiss-grid alignment", "Monospace for timers and yields"],
+    "dont's": ["No blur or glassmorphism", "No rounded cards or gradients", "No decorative avatars or gamification badges"]
   },
   "platform_libraries": {
-    "glass": {
-      "ios": "none",
-      "android": "none",
-      "low_end_android_fallback": "solid surfaceSecondary"
-    },
+    "glass": { "ios": "none", "android": "none", "low_end_android_fallback": "solid surfaceSecondary" },
     "image": "expo-image",
     "blur": "none",
     "bottom_sheet": "@gorhom/bottom-sheet",
     "animation": "react-native-reanimated",
-    "gesture": "react-native-gesture-handler"
+    "gesture": "react-native-gesture-handler",
+    "storage": "expo-file-system (native) / IndexedDB (web)",
+    "sharing": "expo-sharing (removed; opening uses File.preview())"
   },
   "screens": [
     {
-      "name": "Subjects",
-      "purpose": "List unlimited custom subjects, exam countdowns, aggregate yield scores, and quick subject switcher.",
-      "states": {
-        "loading": "Centered monospace spinner with clean stark background",
-        "empty": "No subjects added yet. Tap + Add Subject to begin.",
-        "error": "Readable error message with Retry button"
-      },
-      "layout": "Header with app title 'EXAMPULSE', active subject selector chip rail, subject cards with 1px border, exam countdown timer in monospace, syllabus yield percentage, and quick action buttons for modules and past papers."
+      "name": "NameGate",
+      "purpose": "First-run screen asking for the user's name, which titles the daily mission.",
+      "states": { "empty": "Enter your name to begin." },
+      "layout": "Wordmark, tagline, FIRST RUN kicker, name input with Set button, footnote."
     },
     {
-      "name": "SubjectDetail",
-      "purpose": "Per-subject module management, syllabus heatmap yield rankings, and past-paper logger.",
-      "states": {
-        "loading": "Centered minimalist indicator",
-        "empty": "No modules or past paper logs added for this subject.",
-        "error": "Failed to load subject details. Retry."
-      },
-      "layout": "Tabbed or segmented view for Modules (Heatmap yield % & mastery toggles), Past Papers (tag logger & weightage analyzer), and Cram Sheet."
+      "name": "Home",
+      "purpose": "Main planner: mission card, season picker, subject list, documents, add/reset.",
+      "states": { "empty": "No tasks yet. Add your first subject.", "loading": "Blank surface until theme/subjects/name/season hydrate." },
+      "layout": "Masthead with wordmark and mode badge, pendulum cord (top right) for theme toggle, season radio group, subject cards with exam countdown and yield, documents section with per-subject 100 MB bar, Add subject / Reset buttons."
     },
     {
-      "name": "SprintTimer",
-      "purpose": "Execute strict 25-minute deep-work sprints with one 60-second pause, keep-awake, and completion notification.",
-      "states": {
-        "loading": "Initial timer state 25:00",
-        "empty": "Ready to sprint",
-        "error": "Timer interrupted alert"
-      },
-      "layout": "Oversized monospace countdown display (25:00), stark progress bar, Pause button (max 1 allowed per sprint), Quit button, and keep-awake indicator. Triggers active-recall 3-bullet modal upon completion."
+      "name": "SubjectSheet",
+      "purpose": "Modal to add/edit a subject: name, exam date, modules, daily study time, revision passes, colour.",
+      "states": { "empty": "Defaults: 8 modules, 90 min/day, 1 revision pass." },
+      "layout": "Bottom sheet with name input, date input with +7/+14/+30 day chips, module/time/pass steppers, colour radio rail, computed plan summary, Cancel/Save."
     },
     {
-      "name": "RecallGate",
-      "purpose": "Mandatory 3-bullet active recall log with 140-character limit per bullet upon sprint completion.",
-      "states": {
-        "loading": "Form ready",
-        "empty": "Enter 3 key takeaways from this sprint session.",
-        "error": "Validation error if bullets empty or over 140 chars"
-      },
-      "layout": "Three clean bordered text input fields with real-time character counters (max 140), submit button to log sprint session and update streak/stats."
-    },
-    {
-      "name": "CramSheet",
-      "purpose": "Consolidated high-yield modules and recall summaries for rapid exam review.",
-      "states": {
-        "loading": "Loading cram sheet data",
-        "empty": "No cram notes available yet. Complete sprint sessions to populate.",
-        "error": "Failed to load cram sheet"
-      },
-      "layout": "Grouped list of high-yield modules sorted by yield percentage, collapsible past-paper question tags, and active recall summaries."
-    },
-    {
-      "name": "Settings",
-      "purpose": "Local SQLite database management, local JSON backup export/import via expo-file-system and expo-sharing, theme toggle, and notification settings.",
-      "states": {
-        "loading": "Reading local storage",
-        "empty": "No backup history",
-        "error": "Export/Import error alert"
-      },
-      "layout": "Clean utilitarian list of actions: Export JSON Backup, Import JSON Backup, Theme mode switch, Notification permissions status, and app info."
+      "name": "Documents",
+      "purpose": "Per-subject attachments (notes/PDFs) copied on device, 100 MB per subject.",
+      "states": { "empty": "Add a subject to attach its papers.", "full": "File refused with remaining space shown." },
+      "layout": "Section header with count, ON THIS DEVICE usage bar, file rows with Open + remove."
     }
   ],
-  "images": {},
   "instructions_to_main_agent": [
     "Strictly follow Swiss-grid utilitarian minimalism: #FAFAFA light bg, #09090B dark bg, 0px border radius, 1px solid #E4E4E7 borders.",
     "Use monospace (JetBrains Mono) for all timers, percentages, counts, and dates; geometric sans (Inter / Space Grotesk) for titles and body.",
-    "Ensure unlimited custom subject CRUD, per-subject module management, and subject switching work seamlessly with local SQLite / async storage state.",
-    "Implement strict 25-minute sprint timer with keep-awake (expo-keep-awake), exactly one 60-second pause, and completion local notification.",
-    "Implement mandatory 3-bullet active recall gate modal (max 140 chars per bullet) upon sprint completion before session is logged.",
-    "Implement automated yield percentage calculation guarded against 0/0 = NaN, and normalize questionTag strings (trimmed, case-insensitive grouping).",
-    "Provide local Export/Import JSON Backup using expo-file-system and expo-sharing.",
-    "Wrap all forms and modals in SafeAreaView and KeyboardAvoidingView.",
-    "Provide zero decorative bloat: no gradients, no glassmorphism, no quotes, no avatars, no gamification badges."
+    "Seasons: Spring, Summer, Autumn, Winter selectable; persist selection to AsyncStorage (exampulse.season).",
+    "Theme: light/dark toggled via the pendulum cord; persist to AsyncStorage (exampulse.colorScheme).",
+    "Attachments: copy onto device, 100 MB per subject, open offline; on web fall back to download when pop-ups are blocked.",
+    "Reset clears all subjects and documents but keeps name, theme and season.",
+    "No decorative bloat: no gradients, no glassmorphism, no quotes, no avatars, no gamification badges."
   ]
 }
-
